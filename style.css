@@ -1,0 +1,225 @@
+:root {
+  --bg: #f3f8f4;
+  --surface: #ffffff;
+  --surface-tint: #ebf5ee;
+  --leaf-dark: #164e32;
+  --leaf: #237a4b;
+  --leaf-light: #d7efe0;
+  --medicine: #0f766e;
+  --medicine-bg: #e6f7f5;
+  --water: #0369a1;
+  --water-bg: #e0f2fe;
+  --soil: #b45309;
+  --soil-bg: #fef3c7;
+  --text: #14241b;
+  --muted: #4b6355;
+  --border: #cfe2d5;
+  --shadow: 0 4px 14px rgba(22, 78, 50, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--leaf-dark), var(--leaf) 65%, var(--medicine));
+  color: #ffffff;
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+}
+
+.brand-row {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: 0.01em;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: #e2f5e9;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px;
+  flex: 1;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.intro-card {
+  background: var(--surface-tint);
+  margin-bottom: 18px;
+}
+
+.intro-card h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: var(--leaf-dark);
+}
+
+.intro-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--leaf-dark);
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pill-leaf {
+  background: var(--leaf-light);
+  color: var(--leaf-dark);
+}
+
+.pill-medicine {
+  background: var(--medicine-bg);
+  color: var(--medicine);
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--leaf);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.record-crop {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--leaf-dark);
+}
+
+.record-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.detail-item {
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.detail-item.water {
+  background: var(--water-bg);
+  border-color: #bae6fd;
+}
+
+.detail-item.soil {
+  background: var(--soil-bg);
+  border-color: #fde68a;
+}
+
+.detail-item.medicine {
+  background: var(--medicine-bg);
+  border-color: #99f6e4;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.detail-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+footer#version {
+  text-align: center;
+  padding: 14px 16px 18px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+@media (max-width: 390px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

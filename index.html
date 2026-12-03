@@ -3,27 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coming soon</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f6f4ef; color: #1d1d1b; text-align: center; padding: 24px; box-sizing: border-box; }
-    h1 { font-size: 2rem; margin: 0 0 12px; }
-    p { margin: 4px 0; color: #55524a; }
-    footer { position: fixed; bottom: 12px; font-size: 0.85rem; color: #8a867c; }
-  </style>
+  <title>PhytoSense - Smart Farming Assistant</title>
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-  <h1 id="title">Coming soon</h1>
-  <p>This app is being built spec-first.</p>
-  <p>Read the plan in SPEC.md on GitHub.</p>
-  <footer id="version">Not started</footer>
-  <script>
-    // Shows the repo name from the web address, so nobody needs to edit this file.
-    var name = (location.pathname.split('/').filter(Boolean)[0] || '').replace(/[-_]+/g, ' ');
-    if (name) {
-      document.getElementById('title').textContent = 'Coming soon: ' + name;
-      document.title = 'Coming soon: ' + name;
-    }
-  </script>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+          <path d="M10 25C10 15 17 10 26 10C26 19 21 26 11 26" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 14V22M14 18H22" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>PhytoSense</h1>
+        <p class="subtitle">Offline Smart Farming Assistant · Tamil Nadu</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro-card" aria-labelledby="intro-heading">
+      <h2 id="intro-heading">Farm Notebook</h2>
+      <p>Keep offline crop records for Coconut and Corn on your phone.</p>
+    </section>
+
+    <section aria-labelledby="records-heading">
+      <div class="section-head">
+        <h2 id="records-heading">Saved Farm Records</h2>
+        <span class="pill pill-leaf" id="record-count">1 record</span>
+      </div>
+      <div id="records-list" class="records-list"></div>
+    </section>
+  </main>
+
+  <footer id="version">Part 1</footer>
+
+  <script src="app.js?v=1"></script>
 </body>
 </html>
