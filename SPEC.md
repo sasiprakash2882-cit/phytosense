@@ -50,12 +50,13 @@ Already saved farm records and searches stay on the phone: crop (such as Coconut
 
 ## 7. Edge cases
 
-- [TO DECIDE] What happens when boxes are left empty and Save record is tapped?
-- [TO DECIDE] What happens if a number is 0, letters go where a number goes, or 100 items are added?
+- If boxes are left empty when Save record is tapped, save it as a draft.
+- If 100 records are reached, the user can delete a record (such as the last record).
+- If a number is 0 or letters go where a number goes, nothing happens.
 
 ## 8. Look and feel
 
-[TO DECIDE]
+color, leaf, medicine
 
 ## 9. Not doing
 
@@ -65,4 +66,4 @@ Already saved farm records and searches stay on the phone: crop (such as Coconut
 
 ## 10. Later
 
-- [TO DECIDE]
+- None.
