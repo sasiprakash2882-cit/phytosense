@@ -8,18 +8,6 @@
     history.replaceState(null, '', location.pathname);
   }
 
-  var SAMPLE_RECORDS = [
-    {
-      crop: 'Coconut',
-      date: '2/12/2026',
-      waterLevel: 'Medium',
-      soilCondition: 'Dry',
-      nutrients: 'Low Nitrogen',
-      symptoms: 'Shrunken trees',
-      isSample: true
-    }
-  ];
-
   function loadState() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -30,9 +18,13 @@
         }
       }
     } catch (e) {
-      // Ignore malformed storage and fall back to sample data.
+      // Fall back to empty state if stored JSON cannot be parsed.
     }
-    return { records: SAMPLE_RECORDS.slice() };
+    return { records: [] };
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
   function createDetailBox(label, value, extraClass) {
@@ -45,7 +37,7 @@
 
     var valueEl = document.createElement('span');
     valueEl.className = 'detail-value';
-    valueEl.textContent = value;
+    valueEl.textContent = value || 'Not set';
 
     box.appendChild(labelEl);
     box.appendChild(valueEl);
@@ -58,6 +50,14 @@
     listEl.innerHTML = '';
     countEl.textContent = records.length + (records.length === 1 ? ' record' : ' records');
 
+    if (records.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = 'No saved farm records yet. Fill in the form above and tap Save record.';
+      listEl.appendChild(empty);
+      return;
+    }
+
     records.forEach(function (rec) {
       var card = document.createElement('article');
       card.className = 'record-card';
@@ -67,24 +67,14 @@
 
       var cropEl = document.createElement('span');
       cropEl.className = 'record-crop';
-      cropEl.textContent = rec.crop;
+      cropEl.textContent = rec.crop || 'Crop not set';
 
-      var right = document.createElement('div');
       var dateEl = document.createElement('span');
       dateEl.className = 'record-date';
-      dateEl.textContent = rec.date;
-      right.appendChild(dateEl);
-
-      if (rec.isSample) {
-        var badge = document.createElement('span');
-        badge.className = 'pill pill-medicine';
-        badge.style.marginLeft = '8px';
-        badge.textContent = 'Sample';
-        right.appendChild(badge);
-      }
+      dateEl.textContent = rec.date || 'No date';
 
       top.appendChild(cropEl);
-      top.appendChild(right);
+      top.appendChild(dateEl);
 
       var grid = document.createElement('div');
       grid.className = 'detail-grid';
@@ -101,4 +91,27 @@
 
   var state = loadState();
   renderRecords(state.records);
+
+  var form = document.getElementById('record-form');
+  var statusEl = document.getElementById('form-status');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var record = {
+      id: Date.now(),
+      crop: document.getElementById('record-crop').value.trim(),
+      date: document.getElementById('record-date').value.trim(),
+      soilCondition: document.getElementById('record-soil').value.trim(),
+      waterLevel: document.getElementById('record-water').value.trim(),
+      nutrients: document.getElementById('record-nutrients').value.trim(),
+      symptoms: document.getElementById('record-symptoms').value.trim()
+    };
+
+    state.records.unshift(record);
+    saveState(state);
+    renderRecords(state.records);
+    form.reset();
+    statusEl.textContent = 'Record saved on this phone.';
+  });
 })();

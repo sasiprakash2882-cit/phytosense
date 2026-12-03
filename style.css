@@ -82,21 +82,88 @@ h1 {
   box-shadow: var(--shadow);
 }
 
-.intro-card {
-  background: var(--surface-tint);
+.form-card {
   margin-bottom: 18px;
 }
 
-.intro-card h2 {
+.form-card h2 {
   margin: 0 0 4px;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   color: var(--leaf-dark);
 }
 
-.intro-card p {
-  margin: 0;
-  font-size: 0.94rem;
+.helper-text {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
   color: var(--muted);
+}
+
+.record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-group label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--leaf-dark);
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fcfefd;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.96rem;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  outline: 2px solid var(--leaf);
+  border-color: var(--leaf);
+}
+
+.btn-primary {
+  margin-top: 4px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--leaf);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--leaf-dark);
+}
+
+.form-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--medicine);
 }
 
 .section-head {
@@ -135,6 +202,16 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.empty-state {
+  background: var(--surface-tint);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.94rem;
 }
 
 .record-card {
@@ -219,6 +296,7 @@ footer#version {
 }
 
 @media (max-width: 390px) {
+  .field-row,
   .detail-grid {
     grid-template-columns: 1fr;
   }
